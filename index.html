@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Presença - Celebração</title>
+    <style>
+        :root {
+            --primary-color: #25D366;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --accent-color: #ff6b6b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 450px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Espaço para a foto de topo */
+        .banner-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd; /* Cor de fundo caso não tenha imagem ainda */
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        p.subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+        }
+
+        .pix-box {
+            background-color: #f0f7f4;
+            border: 1px dashed var(--primary-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .pix-key {
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+            display: block;
+            margin: 10px 0;
+            color: #128C7E;
+        }
+
+        .btn-copy {
+            background-color: #128C7E;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-copy:hover {
+            background-color: #075E54;
+        }
+
+        .btn-whatsapp {
+            display: block;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img class="banner-img" src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=600" alt="Banner do Evento">
+        
+        <div class="content">
+            <h1>Estamos esperando por você!</h1>
+            <p class="subtitle">Confirme sua presença realizando o pagamento abaixo:</p>
+
+            <div class="info-box">
+                <h3>💰 Valores de Contribuição</h3>
+                <p style="margin: 5px 0;"><strong>Adulto:</strong> R$ 50,00</p>
+                <p style="margin: 5px 0;"><strong>Criança:</strong> R$ 25,00</p>
+            </div>
+
+            <div class="pix-box">
+                <span style="font-size: 14px; color: #555;">Chave Pix (CPF) - Banco PAN</span>
+                <span class="pix-key" id="pixKey">04282385723</span>
+                <span style="font-size: 13px; color: #777; display:block; margin-bottom: 10px;">Nome: Márcia da Silva Gonçalves</span>
+                <button class="btn-copy" onclick="copyPix()">📋 Copiar Chave Pix</button>
+            </div>
+
+            <a href="https://wa.me/5521986465874?text=Após%20o%20pagamento,%20envie%20seu%20comprovante%20para%20confirmarmos%20sua%20presença.%20Estamos%20ansiosos%20para%20celebrar%20com%20você!%20✨" target="_blank" class="btn-whatsapp">
+                ✅ Já paguei, enviar comprovante!
+            </a>
+
+            <p class="footer-text">Estamos ansiosos para celebrar com você! ✨</p>
+        </div>
+    </div>
+
+    <script>
+        function copyPix() {
+            const pixText = document.getElementById('pixKey').innerText;
+            navigator.clipboard.writeText(pixText).then(() => {
+                alert('Chave Pix copiada com sucesso!');
+            }).catch(err => {
+                alert('Erro ao copiar. Copie manualmente: ' + pixText);
+            });
+        }
+    </script>
+
+</body>
+</html>
